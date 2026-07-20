@@ -1,0 +1,74 @@
+{% extends "base/admin_base.html" %}
+
+{% block dashboard_content %}
+
+<h2>Daily Attendance Report</h2>
+
+<form method="get">
+
+    <div class="row">
+
+        {% for field in form %}
+
+        <div class="col-md-3 mb-3">
+
+            {{ field.label_tag }}
+
+            {{ field }}
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <button class="btn btn-primary">
+
+        Search
+
+    </button>
+
+</form>
+
+{% if report %}
+
+<table class="table table-bordered mt-4">
+
+    <thead>
+
+        <tr>
+
+            <th>Roll No</th>
+            <th>Student</th>
+            <th>Status</th>
+            <th>Teacher</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for attendance in report %}
+
+        <tr>
+
+            <td>{{ attendance.student.roll_number }}</td>
+
+            <td>{{ attendance.student.user.get_full_name }}</td>
+
+            <td>{{ attendance.status }}</td>
+
+            <td>{{ attendance.teacher.user.get_full_name }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endif %}
+
+{% endblock %}

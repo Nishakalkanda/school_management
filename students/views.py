@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.shortcuts import get_object_or_404
+from attendance.services import AttendanceService
 from .forms import StudentCreateForm
 from .models import Student
 from .services import StudentService
@@ -108,9 +109,6 @@ def student_create(request):
     
     
 
-from django.shortcuts import get_object_or_404
-
-
 @login_required
 def student_detail(request, pk):
 
@@ -123,15 +121,19 @@ def student_detail(request, pk):
         pk=pk,
     )
 
+    attendance = AttendanceService.get_student_attendance(student)
+
+    summary = AttendanceService.get_student_attendance_summary(student)
+
     return render(
         request,
         "students/student_detail.html",
         {
             "student": student,
+            "attendance": attendance,
+            "summary": summary,
         },
-    )    
-    
-    
+    ) 
 
 
 @login_required

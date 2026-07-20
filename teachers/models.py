@@ -50,6 +50,12 @@ class Teacher(TimeStampedModel, ActiveModel):
     )
 
     address = models.TextField()
+    
+    photo = models.ImageField(
+    upload_to="teachers/",
+    blank=True,
+    null=True,
+)
 
     is_active = models.BooleanField(
         default=True

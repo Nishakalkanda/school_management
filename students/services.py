@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import transaction
-
+from accounts.services import UserService
 from .models import Student
 from core.utils import generate_code
 
@@ -17,15 +17,14 @@ class StudentService:
 
         username = admission_number
 
-        user = User.objects.create_user(
-            username=username,
-            password="Welcome@123",
+
+        user = UserService.create_user(
+            username=admission_number,
+            role="STUDENT",
             first_name=data["first_name"],
             last_name=data["last_name"],
             email=data["email"],
-            role="STUDENT",
         )
-
         student = Student.objects.create(
             user=user,
             admission_number=admission_number,
