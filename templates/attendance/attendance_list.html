@@ -1,0 +1,203 @@
+{% extends "base/admin_base.html" %}
+
+{% block title %}
+Attendance List
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h2>Attendance List</h2>
+
+<hr>
+<form method="get">
+
+<div class="row">
+
+{% for field in form %}
+
+<div class="col-md-2 mb-3">
+
+{{ field.label_tag }}
+
+{{ field }}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<button class="btn btn-primary">
+
+Search
+
+</button>
+
+<a
+href="{% url 'attendance:list' %}"
+class="btn btn-secondary">
+
+Reset
+
+</a>
+
+</form>
+
+<hr>
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>Date</th>
+            <th>Student</th>
+            <th>Roll No</th>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Status</th>
+            <th>Teacher</th>
+            <th>Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for item in page_obj %}
+
+        <tr>
+
+            <td>{{ item.date }}</td>
+
+            <td>{{ item.student.user.get_full_name }}</td>
+
+            <td>{{ item.student.roll_number }}</td>
+
+            <td>{{ item.school_class }}</td>
+
+            <td>{{ item.section }}</td>
+
+
+
+            <td>
+
+                {% if item.status == "Present" %}
+                    <span class="badge bg-success">
+                        Present
+                    </span>
+
+                {% elif item.status == "Absent" %}
+                    <span class="badge bg-danger">
+                        Absent
+                    </span>
+
+                {% elif item.status == "Leave" %}
+                    <span class="badge bg-warning">
+                        Leave
+                    </span>
+
+                {% else %}
+                    <span class="badge bg-info">
+                        Late
+                    </span>
+                {% endif %}
+
+            </td>
+
+            <td>{{ item.teacher.user.get_full_name }}</td>
+
+            <td>
+
+    <a
+        href="{% url 'attendance:update' item.id %}"
+        class="btn btn-warning btn-sm">
+
+        Edit
+
+    </a>
+
+</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+<nav>
+
+<ul class="pagination justify-content-center">
+
+    {% if page_obj.has_previous %}
+
+    <li class="page-item">
+
+        <a
+            class="page-link"
+            href="?page=1">
+
+            First
+
+        </a>
+
+    </li>
+
+    <li class="page-item">
+
+        <a
+            class="page-link"
+            href="?page={{ page_obj.previous_page_number }}">
+
+            Previous
+
+        </a>
+
+    </li>
+
+    {% endif %}
+
+    <li class="page-item active">
+
+        <span class="page-link">
+
+            {{ page_obj.number }}
+
+        </span>
+
+    </li>
+
+    {% if page_obj.has_next %}
+
+    <li class="page-item">
+
+        <a
+            class="page-link"
+            href="?page={{ page_obj.next_page_number }}">
+
+            Next
+
+        </a>
+
+    </li>
+
+    <li class="page-item">
+
+        <a
+            class="page-link"
+            href="?page={{ page_obj.paginator.num_pages }}">
+
+            Last
+
+        </a>
+
+    </li>
+
+    {% endif %}
+
+</ul>
+
+</nav>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base/admin_base.html" %}
+
+{% block title %}
+Update Attendance
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h2>Update Attendance</h2>
+
+<hr>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <table class="table">
+
+            <tr>
+                <th>Student</th>
+                <td>{{ attendance.student.user.get_full_name }}</td>
+            </tr>
+
+            <tr>
+                <th>Roll No</th>
+                <td>{{ attendance.student.roll_number }}</td>
+            </tr>
+
+            <tr>
+                <th>Date</th>
+                <td>{{ attendance.date }}</td>
+            </tr>
+
+            <tr>
+                <th>Session</th>
+                <td>{{ attendance.session }}</td>
+            </tr>
+
+            <tr>
+                <th>Class</th>
+                <td>{{ attendance.school_class }}</td>
+            </tr>
+
+            <tr>
+                <th>Section</th>
+                <td>{{ attendance.section }}</td>
+            </tr>
+
+        </table>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                type="submit"
+                class="btn btn-success">
+
+                Update Attendance
+
+            </button>
+
+            <a
+                href="{% url 'attendance:list' %}"
+                class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

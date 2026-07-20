@@ -1,0 +1,18 @@
+from django.urls import path
+
+from . import views
+
+app_name = "attendance"
+
+urlpatterns = [
+    path("", views.attendance_list, name="list"),
+    path("mark/", views.mark_attendance, name="mark"),
+    # path("report/", views.attendance_report, name="report"),
+    path("list/", views.attendance_list, name="list"),
+    path("<int:pk>/edit/", views.attendance_update, name="update"),
+    path("reports/daily/", views.daily_attendance_report, name="daily_report"),
+    path("reports/monthly/",views.monthly_attendance_report,name="monthly_report"),
+
+
+
+]

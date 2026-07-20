@@ -1,0 +1,157 @@
+{% extends "base/admin_base.html" %}
+
+{% block dashboard_content %}
+
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Teachers</h2>
+
+    <form method="get" class="mb-3">
+
+    <div class="input-group">
+
+        <input
+            type="text"
+            name="search"
+            class="form-control"
+            placeholder=""
+            value="{{ search }}">
+
+        <button
+            class="btn btn-outline-primary"
+            type="submit">
+
+            Search
+
+        </button>
+
+    </div>
+
+</form>
+
+<a
+        href="{% url 'teachers:create' %}"
+        class="btn btn-primary">
+
+        Add Teacher
+
+    </a>
+    
+
+</div>
+
+<table class="table table-bordered">
+
+    <thead>
+    <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Phone</th>
+        <th>Actions</th>
+    </tr>
+</thead>
+
+    <tbody>
+
+{% for teacher in page_obj %}
+
+<tr>
+
+    <td>{{ teacher.employee_id }}</td>
+
+    <td>{{ teacher.user.get_full_name }}</td>
+
+    <td>{{ teacher.subject }}</td>
+
+    <td>{{ teacher.phone }}</td>
+
+    <td>
+
+        <a
+            href="{% url 'teachers:detail' teacher.id %}"
+            class="btn btn-info btn-sm">
+
+            View
+
+        </a>
+
+    </td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+    <td colspan="5">
+
+        No Teachers Found
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<nav>
+
+    <ul class="pagination justify-content-center">
+
+        {% if page_obj.has_previous %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="?page={{ page_obj.previous_page_number }}&search={{ search }}">
+
+                    Previous
+
+                </a>
+
+            </li>
+
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+
+            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+
+                <a
+                    class="page-link"
+                    href="?page={{ num }}&search={{ search }}">
+
+                    {{ num }}
+
+                </a>
+
+            </li>
+
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+
+            <li class="page-item">
+
+                <a
+                    class="page-link"
+                    href="?page={{ page_obj.next_page_number }}&search={{ search }}">
+
+                    Next
+
+                </a>
+
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
+
+{% endblock %}
