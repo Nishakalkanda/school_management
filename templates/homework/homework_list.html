@@ -1,0 +1,194 @@
+{% extends "base/admin_base.html" %}
+
+{% block title %}
+Homework List
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h2>Homework List</h2>
+
+<div class="mb-3">
+
+    <a
+        href="{% url 'homework:create' %}"
+        class="btn btn-primary">
+
+        Add Homework
+
+    </a>
+
+</div>
+
+<form method="get">
+
+    <div class="row mb-3">
+
+        <div class="col-md-4">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                class="form-control"
+                placeholder="Search Homework">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-success">
+
+                Search
+
+            </button>
+
+        </div>
+
+    </div>
+
+</form>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>Title</th>
+
+            <th>Subject</th>
+
+            <th>Class</th>
+
+            <th>Section</th>
+
+            <th>Homework Date</th>
+
+            <th>Submission Date</th>
+
+            <th>Teacher</th>
+
+            <th>Action</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for homework in page_obj %}
+
+        <tr>
+
+            <td>{{ homework.title }}</td>
+
+            <td>{{ homework.subject }}</td>
+
+            <td>{{ homework.school_class }}</td>
+
+            <td>{{ homework.section }}</td>
+
+            <td>{{ homework.homework_date }}</td>
+
+            <td>{{ homework.submission_date }}</td>
+
+            <td>{{ homework.teacher.user.get_full_name }}</td>
+
+            <td>
+
+                <a
+                    href="{% url 'homework:detail' homework.id %}"
+                    class="btn btn-info btn-sm">
+
+                    View
+
+                </a>
+
+                <a
+                    href="{% url 'homework:update' homework.id %}"
+                    class="btn btn-warning btn-sm">
+
+                    Edit
+
+                </a>
+
+                <a
+                    href="{% url 'homework:delete' homework.id %}"
+                    class="btn btn-danger btn-sm">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="8" class="text-center">
+
+                No homework found.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+<nav>
+
+<ul class="pagination justify-content-center">
+
+{% if page_obj.has_previous %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ page_obj.previous_page_number }}&search={{ search }}">
+
+Previous
+
+</a>
+
+</li>
+
+{% endif %}
+
+<li class="page-item active">
+
+<span class="page-link">
+
+{{ page_obj.number }}
+
+</span>
+
+</li>
+
+{% if page_obj.has_next %}
+
+<li class="page-item">
+
+<a class="page-link"
+href="?page={{ page_obj.next_page_number }}&search={{ search }}">
+
+Next
+
+</a>
+
+</li>
+
+{% endif %}
+
+</ul>
+
+</nav>
+
+{% endblock %}

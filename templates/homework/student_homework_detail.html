@@ -1,0 +1,59 @@
+{% extends "base/student_base.html" %}
+
+{% block dashboard_content %}
+
+<h2>{{ homework.title }}</h2>
+
+<table class="table table-bordered">
+
+<tr>
+    <th>Subject</th>
+    <td>{{ homework.subject }}</td>
+</tr>
+
+<tr>
+    <th>Description</th>
+    <td>{{ homework.description }}</td>
+</tr>
+
+<tr>
+    <th>Teacher</th>
+    <td>{{ homework.teacher.user.get_full_name }}</td>
+</tr>
+
+<tr>
+    <th>Homework Date</th>
+    <td>{{ homework.homework_date }}</td>
+</tr>
+
+<tr>
+    <th>Submission Date</th>
+    <td>{{ homework.submission_date }}</td>
+</tr>
+
+<tr>
+    <th>Attachment</th>
+    <td>
+
+        {% if homework.attachment %}
+
+            <a
+                href="{{ homework.attachment.url }}"
+                class="btn btn-success">
+
+                Download
+
+            </a>
+
+        {% else %}
+
+            No Attachment
+
+        {% endif %}
+
+    </td>
+</tr>
+
+</table>
+
+{% endblock %}

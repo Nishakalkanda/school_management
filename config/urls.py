@@ -33,7 +33,8 @@ urlpatterns = [
     path("students/",include("students.urls"),),
     path("attendance/", include("attendance.urls")),
     path("teachers/", include("teachers.urls")),
-    path("dashboard/", dashboard, name="dashboard")
+    path("dashboard/", dashboard, name="dashboard"),
+    path("homework/",include("homework.urls"),),
 
 ]
 

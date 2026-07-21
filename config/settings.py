@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "teachers",
     "core",
     "attendance",
+    "homework",
 ]
 
 MIDDLEWARE = [

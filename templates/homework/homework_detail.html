@@ -1,0 +1,121 @@
+{% extends "base/admin_base.html" %}
+
+{% block title %}
+Homework Details
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h2>Homework Details</h2>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <tr>
+
+                <th>Title</th>
+
+                <td>{{ homework.title }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Description</th>
+
+                <td>{{ homework.description }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Subject</th>
+
+                <td>{{ homework.subject }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Class</th>
+
+                <td>{{ homework.school_class }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Section</th>
+
+                <td>{{ homework.section }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Teacher</th>
+
+                <td>{{ homework.teacher.user.get_full_name }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Homework Date</th>
+
+                <td>{{ homework.homework_date }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Submission Date</th>
+
+                <td>{{ homework.submission_date }}</td>
+
+            </tr>
+
+            <tr>
+
+                <th>Attachment</th>
+
+                <td>
+
+                    {% if homework.attachment %}
+
+                        <a
+                            href="{{ homework.attachment.url }}"
+                            target="_blank">
+
+                            Download
+
+                        </a>
+
+                    {% else %}
+
+                        No Attachment
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<a
+    href="{% url 'homework:list' %}"
+    class="btn btn-secondary mt-3">
+
+    Back
+
+</a>
+
+{% endblock %}

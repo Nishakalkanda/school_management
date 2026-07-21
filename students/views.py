@@ -3,6 +3,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.shortcuts import get_object_or_404
 from attendance.services import AttendanceService
+from homework.models import Homework
+from homework.services import HomeworkService
 from .forms import StudentCreateForm
 from .models import Student
 from .services import StudentService
@@ -178,3 +180,49 @@ def student_update(request, pk):
             "form": form,
         },
     )    
+    
+    
+
+@login_required
+def student_homework_list(request):
+
+    student = Student.objects.select_related(
+        "user",
+        "school_class",
+        "section",
+    ).get(user=request.user)
+
+    homeworks = HomeworkService.get_student_homework(student)
+
+    return render(
+        request,
+        "homework/student_homework_list.html",
+        {
+            "student": student,
+            "homeworks": homeworks,
+        },
+    )
+    
+    
+    
+@login_required
+def student_homework_detail(request, pk):
+
+    student = Student.objects.get(user=request.user)
+
+    homework = get_object_or_404(
+        Homework,
+        pk=pk,
+        school_class=student.school_class,
+        section=student.section,
+        is_active=True,
+    )
+
+    return render(
+        request,
+        "homework/student_homework_detail.html",
+        {
+            "homework": homework,
+        },
+    )
+        
