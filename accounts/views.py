@@ -5,37 +5,6 @@ from .forms import LoginForm
 from django.contrib.auth.decorators import login_required
 
 
-@login_required
-def dashboard(request):
-
-    if request.user.role == "ADMIN":
-        return redirect("admin_dashboard")
-
-    elif request.user.role == "TEACHER":
-        return redirect("teacher_dashboard")
-
-    elif request.user.role == "STUDENT":
-        return redirect("student_dashboard")
-
-
-
-
-@login_required
-def admin_dashboard(request):
-    return render(request, "dashboard/admin_dashboard.html")
-
-
-@login_required
-def teacher_dashboard(request):
-    return render(request, "dashboard/teacher_dashboard.html")
-
-
-@login_required
-def student_dashboard(request):
-    return render(request, "dashboard/student_dashboard.html")
-
-
-
 
 def logout_view(request):
     logout(request)
@@ -48,13 +17,13 @@ def login_view(request):
     if request.user.is_authenticated:
 
         if request.user.role == "ADMIN":
-            return redirect("admin_dashboard")
+            return redirect("dashboard:admin")
 
         elif request.user.role == "TEACHER":
-            return redirect("teacher_dashboard")
+            return redirect("dashboard:teacher")
 
         elif request.user.role == "STUDENT":
-            return redirect("student_dashboard")
+            return redirect("dashboard:student")
 
     form = LoginForm()
 
@@ -77,7 +46,7 @@ def login_view(request):
 
                 login(request, user)
 
-                return redirect("dashboard")
+                return redirect("dashboard:home")
 
             form.add_error(
                 None,

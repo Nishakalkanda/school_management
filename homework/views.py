@@ -56,7 +56,8 @@ def homework_create(request):
 
         if form.is_valid():
 
-            teacher = Teacher.objects.get(
+            teacher = get_object_or_404(
+                Teacher,
                 user=request.user,
             )
 

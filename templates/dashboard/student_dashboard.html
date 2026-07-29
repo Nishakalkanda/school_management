@@ -1,7 +1,17 @@
-{% extends "base/base.html" %}
+{% extends "dashboard/base_dashboard.html" %}
 
-{% block content %}
-<div class="container mt-5">
+{% block title %}
+Student Dashboard
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="container-fluid">
+
     <h2>Student Dashboard</h2>
+
+    <p>Welcome {{ request.user.get_full_name }}</p>
+
 </div>
+
 {% endblock %}

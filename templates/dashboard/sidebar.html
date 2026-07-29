@@ -1,0 +1,30 @@
+<div class="bg-dark text-white p-3"
+     style="width:260px; min-height:100vh;">
+
+    <h3 class="text-center mb-4">
+        School ERP
+    </h3>
+
+    {% for item in sidebar_menu %}
+
+<a href="{% url item.url %}"
+   class="btn btn-dark w-100 text-start mb-2">
+
+    <i class="bi {{ item.icon }}"></i>
+
+    {{ item.title }}
+
+</a>
+
+{% endfor %}
+
+    <hr>
+
+    <a href="{% url 'logout' %}"
+       class="btn btn-danger w-100">
+
+        Logout
+
+    </a>
+
+</div>

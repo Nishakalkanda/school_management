@@ -1,6 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.core.paginator import Paginator
 
 from academics.models import SchoolClass, Section
@@ -209,5 +209,26 @@ def monthly_attendance_report(request):
         {
             "form": form,
             "report": report,
+        },
+    )    
+    
+    
+@login_required
+def student_attendance_list(request):
+
+    student = get_object_or_404(
+        Student,
+        user=request.user,
+    )
+    attendance = AttendanceService.get_student_attendance(student)
+
+    summary = AttendanceService.get_student_attendance_summary(student)
+
+    return render(
+        request,
+        "attendance/student_attendance_list.html",
+        {
+            "attendance": attendance,
+            "summary": summary,
         },
     )    

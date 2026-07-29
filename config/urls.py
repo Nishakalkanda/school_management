@@ -23,18 +23,18 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from accounts.views import dashboard
 
 urlpatterns = [
 
     path("admin/", admin.site.urls),
-
     path("", include("accounts.urls")),
     path("students/",include("students.urls"),),
     path("attendance/", include("attendance.urls")),
     path("teachers/", include("teachers.urls")),
-    path("dashboard/", dashboard, name="dashboard"),
     path("homework/",include("homework.urls"),),
+    path("assignments/",include("assignments.urls"),),
+    path("dashboard/", include("dashboard.urls")),
+
 
 ]
 

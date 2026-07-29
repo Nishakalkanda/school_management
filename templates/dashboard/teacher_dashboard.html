@@ -1,7 +1,162 @@
-{% extends "base/base.html" %}
+{% extends "dashboard/base_dashboard.html" %}
 
-{% block content %}
-<div class="container mt-5">
-    <h2>Teacher Dashboard</h2>
+{% block title %}
+Teacher Dashboard
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+        Welcome, {{ teacher.user.get_full_name }}
+    </h2>
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>My Classes</h5>
+                    <h2>{{ class_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Total Students</h5>
+                    <h2>{{ student_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Homework</h5>
+                    <h2>{{ homework_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5>Assignments</h5>
+                    <h2>{{ assignment_count }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card mb-4">
+
+        <div class="card-header">
+            <h5>My Classes</h5>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered">
+
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Section</th>
+                        <th>Total Students</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for item in classes %}
+
+                    <tr>
+                        <td>{{ item.school_class }}</td>
+                        <td>{{ item.section }}</td>
+                        <td>{{ item.student_count }}</td>
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="3" class="text-center">
+                            No Classes Assigned
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="card-header">
+            <h5>Students Under Me</h5>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>Admission No</th>
+                        <th>Student Name</th>
+                        <th>Class</th>
+                        <th>Section</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for student in students %}
+
+                    <tr>
+
+                        <td>{{ student.admission_number }}</td>
+
+                        <td>
+                            <a href="{% url 'students:detail' student.id %}">
+                                {{ student.user.get_full_name }}
+                            </a>
+                        </td>
+
+                        <td>{{ student.school_class }}</td>
+
+                        <td>{{ student.section }}</td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            No Students Found
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
 </div>
+
 {% endblock %}

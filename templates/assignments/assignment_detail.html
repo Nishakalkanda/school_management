@@ -1,0 +1,118 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}
+Assignment Details
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h2>Assignment Details</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Title</th>
+
+<td>{{ assignment.title }}</td>
+
+</tr>
+
+<tr>
+
+<th>Description</th>
+
+<td>{{ assignment.description }}</td>
+
+</tr>
+
+<tr>
+
+<th>Subject</th>
+
+<td>{{ assignment.subject }}</td>
+
+</tr>
+
+<tr>
+
+<th>Class</th>
+
+<td>{{ assignment.school_class }}</td>
+
+</tr>
+
+<tr>
+
+<th>Section</th>
+
+<td>{{ assignment.section }}</td>
+
+</tr>
+
+<tr>
+
+<th>Total Marks</th>
+
+<td>{{ assignment.total_marks }}</td>
+
+</tr>
+
+<tr>
+
+<th>Assigned Date</th>
+
+<td>{{ assignment.assigned_date }}</td>
+
+</tr>
+
+<tr>
+
+<th>Due Date</th>
+
+<td>{{ assignment.due_date }}</td>
+
+</tr>
+
+<tr>
+
+<th>Teacher</th>
+
+<td>{{ assignment.teacher.user.get_full_name }}</td>
+
+</tr>
+
+<tr>
+
+<th>Attachment</th>
+
+<td>
+
+{% if assignment.attachment %}
+
+<a href="{{ assignment.attachment.url }}">
+
+Download
+
+</a>
+
+{% else %}
+
+No Attachment
+
+{% endif %}
+
+</td>
+
+</tr>
+
+</table>
+
+<a href="{% url 'assignments:list' %}"
+class="btn btn-secondary">
+
+Back
+
+</a>
+
+{% endblock %}

@@ -3,6 +3,10 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.shortcuts import get_object_or_404
 
+from assignments.forms import AssignmentForm, AssignmentSubmissionForm, SubmissionReviewForm
+from assignments.service import AssignmentService
+from students.models import Student
+
 from .forms import TeacherCreateForm, TeacherUpdateForm
 from .models import Teacher
 from .services import TeacherService
@@ -188,3 +192,5 @@ def teacher_deactivate(request, pk):
             "teacher": teacher,
         },
     )     
+    
+   
