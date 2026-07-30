@@ -6,35 +6,60 @@ Submit Assignment
 
 {% block dashboard_content %}
 
+<style>
+
+    /* Prevent selecting assignment text */
+    .no-copy{
+        user-select:none;
+        -webkit-user-select:none;
+        -moz-user-select:none;
+        -ms-user-select:none;
+    }
+
+</style>
+
 <div class="card shadow">
 
     <div class="card-header">
+
         <h3>Submit Assignment</h3>
+
     </div>
 
     <div class="card-body">
 
-        <div class="mb-4">
+        <div class="mb-4 no-copy">
 
             <h4>{{ assignment.title }}</h4>
 
             <p class="text-muted">
+
                 {{ assignment.subject }}
+
             </p>
 
             <p>
+
                 <strong>Description :</strong><br>
+
                 {{ assignment.description }}
+
             </p>
 
             <p>
+
                 <strong>Due Date :</strong>
+
                 {{ assignment.due_date }}
+
             </p>
 
             <p>
+
                 <strong>Total Marks :</strong>
+
                 {{ assignment.total_marks }}
+
             </p>
 
             {% if assignment.attachment %}
@@ -53,9 +78,23 @@ Submit Assignment
 
         <hr>
 
-        <form method="post" enctype="multipart/form-data">
+        <form
+            method="post"
+            enctype="multipart/form-data">
 
             {% csrf_token %}
+
+            {% if form.non_field_errors %}
+
+                <div class="alert alert-danger">
+
+                    {{ form.non_field_errors }}
+
+                </div>
+
+            {% endif %}
+
+            <!-- Answer Box -->
 
             <div class="mb-4">
 
@@ -67,11 +106,25 @@ Submit Assignment
 
                 {{ form.answer_text }}
 
+                {% if form.answer_text.errors %}
+
+                    <div class="text-danger mt-1">
+
+                        {{ form.answer_text.errors }}
+
+                    </div>
+
+                {% endif %}
+
                 <small class="text-muted">
-                    You may write your answer here.
+
+                    Please type your answer. Copy and paste are disabled.
+
                 </small>
 
             </div>
+
+            <!-- Upload -->
 
             <div class="mb-4">
 
@@ -83,8 +136,21 @@ Submit Assignment
 
                 {{ form.solution }}
 
+                {% if form.solution.errors %}
+
+                    <div class="text-danger mt-1">
+
+                        {{ form.solution.errors }}
+
+                    </div>
+
+                {% endif %}
+
                 <small class="text-muted">
-                    Allowed: PDF, DOCX, JPG, PNG, ZIP
+
+                    Allowed formats:
+                    PDF, DOCX, JPG, PNG, ZIP
+
                 </small>
 
             </div>
@@ -110,5 +176,87 @@ Submit Assignment
     </div>
 
 </div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    const assignmentArea = document.querySelector(".no-copy");
+
+    const answerBox = document.querySelector('textarea[name="answer_text"]');
+    // Disable Copy
+    assignmentArea.addEventListener("copy", function(e){
+        e.preventDefault();
+    });
+
+    // Disable Cut
+    assignmentArea.addEventListener("cut", function(e){
+        e.preventDefault();
+    });
+
+    // Disable Right Click
+    assignmentArea.addEventListener("contextmenu", function(e){
+        e.preventDefault();
+    });
+
+    // Disable Drag
+    assignmentArea.addEventListener("dragstart", function(e){
+        e.preventDefault();
+    });
+
+    // Disable Paste
+    if(answerBox){
+
+        answerBox.addEventListener("paste", function(e){
+
+            e.preventDefault();
+
+            alert("Pasting is not allowed.");
+
+        });
+
+        answerBox.addEventListener("drop", function(e){
+
+            e.preventDefault();
+
+        });
+
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener("keydown", function(e){
+
+        if(e.ctrlKey){
+
+            let key = e.key.toLowerCase();
+
+            // Disable Ctrl+C anywhere
+            if(key === "c"){
+
+                e.preventDefault();
+
+            }
+
+            // Disable Ctrl+X
+            if(key === "x"){
+
+                e.preventDefault();
+
+            }
+
+            // Disable Ctrl+V only inside answer box
+            if(document.activeElement === answerBox && key === "v"){
+
+                e.preventDefault();
+
+            }
+
+        }
+
+    });
+
+});
+
+</script>
 
 {% endblock %}

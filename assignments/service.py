@@ -83,24 +83,23 @@ class AssignmentService:
         
         
     @staticmethod
-    @transaction.atomic
     def submit_assignment(
         assignment,
         student,
         solution,
+        answer_text,
     ):
 
-        submission, created = (
-            AssignmentSubmission.objects.update_or_create(
-                assignment=assignment,
-                student=student,
-                defaults={
-                    "solution": solution,
-                },
-            )
+        submission, created = AssignmentSubmission.objects.update_or_create(
+            assignment=assignment,
+            student=student,
+            defaults={
+                "solution": solution,
+                "answer_text": answer_text,
+            },
         )
 
-        return submission    
+        return submission
 
 
     @staticmethod
