@@ -8,6 +8,75 @@ Assignment Details
 
 <h2>Assignment Details</h2>
 
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h3>{{ statistics.total_students }}</h3>
+
+                <p>Total Students</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h3>{{ statistics.submitted }}</h3>
+
+                <p>Submitted</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h3>{{ statistics.pending }}</h3>
+
+                <p>Pending</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h3>{{ statistics.reviewed }}</h3>
+
+                <p>Reviewed</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
 <table class="table table-bordered">
 
 <tr>
@@ -17,7 +86,6 @@ Assignment Details
 <td>{{ assignment.title }}</td>
 
 </tr>
-
 <tr>
 
 <th>Description</th>
@@ -114,5 +182,14 @@ class="btn btn-secondary">
 Back
 
 </a>
+<a
+    href="{% url 'assignments:submission_list' assignment.id %}"
+    class="btn btn-primary">
+
+    View Student Submissions
+
+</a>
+
+
 
 {% endblock %}

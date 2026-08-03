@@ -68,72 +68,136 @@ Mark Attendance
         name="section"
         value="{{ form.cleaned_data.section.id }}">
 
-    <table class="table table-bordered">
+    <div class="d-flex justify-content-between align-items-center mb-3">
 
-        <thead>
+    <h5 class="mb-0">
+        Students
+    </h5>
 
-            <tr>
+    <div class="form-check">
 
-                <th>Roll No</th>
-                <th>Name</th>
-                <th>Status</th>
+        <input
+            class="form-check-input"
+            type="checkbox"
+            id="markAllPresent"
+            checked>
 
-            </tr>
+        <label
+            class="form-check-label"
+            for="markAllPresent">
 
-        </thead>
+            Mark Everyone Present
 
-        <tbody>
+        </label>
 
-        {% for student in students %}
+    </div>
 
-            <tr>
+</div>    
 
-                <td>
+    <table class="table table-bordered table-hover align-middle">
 
-                    {{ student.roll_number }}
+    <thead class="table-dark">
 
-                </td>
+        <tr>
 
-                <td>
+            <th width="80">Photo</th>
 
-                    {{ student.user.get_full_name }}
+            <th>Roll No</th>
 
-                </td>
+            <th>Student</th>
 
-                <td>
+            <th class="text-center text-success">Present</th>
 
-                    <select
-                        name="status_{{ student.id }}"
-                        class="form-select">
+            <th class="text-center text-danger">Absent</th>
 
-                        <option value="Present">
-                            Present
-                        </option>
+            <th class="text-center text-warning">Leave</th>
 
-                        <option value="Absent">
-                            Absent
-                        </option>
+            <th class="text-center text-primary">Late</th>
 
-                        <option value="Leave">
-                            Leave
-                        </option>
+        </tr>
 
-                        <option value="Late">
-                            Late
-                        </option>
+    </thead>
 
-                    </select>
+    <tbody>
 
-                </td>
+    {% for student in students %}
 
-            </tr>
+        <tr>
 
-        {% endfor %}
+            <td class="text-center">
 
-        </tbody>
+                {% if student.photo %}
 
-    </table>
+                    <img
+                        src="{{ student.photo.url }}"
+                        class="rounded-circle"
+                        width="45"
+                        height="45">
 
+                {% else %}
+
+                    <i class="bi bi-person-circle fs-2"></i>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ student.roll_number }}
+
+            </td>
+
+            <td>
+
+                {{ student.user.get_full_name }}
+
+            </td>
+
+            <td class="text-center">
+
+                <input
+                    type="radio"
+                    name="status_{{ student.id }}"
+                    value="Present"
+                    checked>
+
+            </td>
+
+            <td class="text-center">
+
+                <input
+                    type="radio"
+                    name="status_{{ student.id }}"
+                    value="Absent">
+
+            </td>
+
+            <td class="text-center">
+
+                <input
+                    type="radio"
+                    name="status_{{ student.id }}"
+                    value="Leave">
+
+            </td>
+
+            <td class="text-center">
+
+                <input
+                    type="radio"
+                    name="status_{{ student.id }}"
+                    value="Late">
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
     <button
         class="btn btn-success">
 
@@ -144,5 +208,35 @@ Mark Attendance
 </form>
 
 {% endif %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const checkbox = document.getElementById("markAllPresent");
+
+    const dropdowns = document.querySelectorAll(".attendance-status");
+
+    function markPresent() {
+
+        if (checkbox.checked) {
+
+            dropdowns.forEach(function (dropdown) {
+
+                dropdown.value = "Present";
+
+            });
+
+        }
+
+    }
+
+    checkbox.addEventListener("change", markPresent);
+
+    markPresent();
+
+});
+
+</script>
 
 {% endblock %}

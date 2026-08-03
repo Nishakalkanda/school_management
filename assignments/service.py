@@ -1,6 +1,8 @@
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 
+from students.models import Student
+
 from .models import Assignment, AssignmentSubmission
 
 
@@ -100,6 +102,17 @@ class AssignmentService:
         )
 
         return submission
+    
+    @staticmethod
+    def get_submission(
+        assignment,
+        student,
+    ):
+
+        return AssignmentSubmission.objects.filter(
+            assignment=assignment,
+            student=student,
+        ).first()
 
 
     @staticmethod
@@ -113,6 +126,17 @@ class AssignmentService:
             student=student,
             is_active=True,
         ).first()
+        
+        
+    @staticmethod
+    def get_submission_list(assignment):
+
+        return AssignmentSubmission.objects.filter(
+            assignment=assignment,
+        ).select_related(
+            "student",
+            "student__user",
+        )    
         
         
         
@@ -165,4 +189,51 @@ class AssignmentService:
     
     
     
-    
+    @staticmethod
+    def get_assignment_statistics(assignment):
+
+        total_students = Student.objects.filter(
+            school_class=assignment.school_class,
+            section=assignment.section,
+            is_active=True,
+        ).count()
+
+        submissions = AssignmentSubmission.objects.filter(
+            assignment=assignment,
+            is_active=True,
+        )
+
+        submitted = submissions.count()
+
+        reviewed = submissions.filter(
+            status="Reviewed",
+        ).count()
+
+        pending = total_students - submitted
+
+        return {
+            "total_students": total_students,
+            "submitted": submitted,
+            "reviewed": reviewed,
+            "pending": pending,
+        }    
+        
+    @staticmethod
+    def get_teacher_submissions(teacher):
+
+        return (
+            AssignmentSubmission.objects.filter(
+                assignment__teacher=teacher,
+                is_active=True,
+            )
+            .select_related(
+                "student__user",
+                "assignment",
+                "assignment__school_class",
+                "assignment__section",
+            )
+            .order_by(
+                "-submitted_at",
+            )
+        )
+        

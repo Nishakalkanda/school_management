@@ -146,56 +146,36 @@ class AssignmentSubmissionForm(forms.ModelForm):
         return cleaned_data
         
         
-        
 class SubmissionReviewForm(forms.ModelForm):
 
-    class Meta:
+        class Meta:
 
-        model = AssignmentSubmission
+            model = AssignmentSubmission
 
-        fields = [
+            fields = [
+                "marks_obtained",
+                "remarks",
+                "status",
+            ]
 
-            "marks_obtained",
+            widgets = {
 
-            "remarks",
+                "remarks": forms.Textarea(
+                    attrs={
+                        "class": "form-control",
+                        "rows": 4,
+                    }
+                ),
 
-            "status",
+                "marks_obtained": forms.NumberInput(
+                    attrs={
+                        "class": "form-control",
+                    }
+                ),
 
-        ]
-
-        widgets = {
-
-            "marks_obtained": forms.NumberInput(
-                attrs={
-                    "class": "form-control",
-                }
-            ),
-
-            "remarks": forms.Textarea(
-                attrs={
-                    "class": "form-control",
-                    "rows": 3,
-                }
-            ),
-
-            "status": forms.Select(
-                attrs={
-                    "class": "form-select",
-                }
-            ),
-        }
-        
-        
-        def clean_marks_obtained(self):
-
-            marks = self.cleaned_data["marks_obtained"]
-
-            assignment = self.instance.assignment
-
-            if marks > assignment.total_marks:
-
-                raise forms.ValidationError(
-                    f"Marks cannot exceed {assignment.total_marks}."
-                )
-
-            return marks            
+                "status": forms.Select(
+                    attrs={
+                        "class": "form-select",
+                    }
+                ),
+            }

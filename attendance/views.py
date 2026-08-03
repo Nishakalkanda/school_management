@@ -1,7 +1,9 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.core.paginator import Paginator
+from openpyxl import Workbook
 
 from academics.models import SchoolClass, Section
 from attendance.services import AttendanceService
@@ -163,6 +165,13 @@ def daily_attendance_report(request):
 
     report = None
 
+    summary = {
+        "present": 0,
+        "absent": 0,
+        "leave": 0,
+        "late": 0,
+        "total": 0,
+    }
     form = DailyAttendanceReportForm(
         request.GET or None,
     )
@@ -174,15 +183,26 @@ def daily_attendance_report(request):
             school_class=form.cleaned_data["school_class"],
             section=form.cleaned_data["section"],
         )
+        
+        summary["present"] = report.filter(status="Present").count()
+
+        summary["absent"] = report.filter(status="Absent").count()
+
+        summary["leave"] = report.filter(status="Leave").count()
+
+        summary["late"] = report.filter(status="Late").count()
+
+        summary["total"] = report.count()
 
     return render(
-        request,
-        "attendance/daily_report.html",
-        {
-            "form": form,
-            "report": report,
-        },
-    )    
+    request,
+    "attendance/daily_report.html",
+    {
+        "form": form,
+        "report": report,
+        "summary": summary,
+    },
+)
     
     
     
@@ -232,3 +252,61 @@ def student_attendance_list(request):
             "summary": summary,
         },
     )    
+    
+    
+    
+@login_required
+def export_daily_attendance_excel(request):
+
+    date = request.GET.get("date")
+    school_class = request.GET.get("school_class")
+    section = request.GET.get("section")
+
+    report = AttendanceService.get_daily_report(
+        date=date,
+        school_class=SchoolClass.objects.get(pk=school_class),
+        section=Section.objects.get(pk=section),
+    )
+
+    workbook = Workbook()
+
+    sheet = workbook.active
+
+    sheet.title = "Daily Attendance"
+
+    headers = [
+        "Roll No",
+        "Student",
+        "Status",
+        "Teacher",
+    ]
+
+    for column, header in enumerate(headers, start=1):
+
+        sheet.cell(row=1, column=column).value = header
+
+    row = 2
+
+    for attendance in report:
+
+        sheet.cell(row=row, column=1).value = attendance.student.roll_number
+
+        sheet.cell(row=row, column=2).value = attendance.student.user.get_full_name()
+
+        sheet.cell(row=row, column=3).value = attendance.status
+
+        sheet.cell(row=row, column=4).value = attendance.teacher.user.get_full_name()
+
+        row += 1
+
+    response = HttpResponse(
+        content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+
+    response["Content-Disposition"] = (
+        f'attachment; filename="daily_attendance_{date}.xlsx"'
+    )
+
+    workbook.save(response)
+
+    return response    

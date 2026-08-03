@@ -48,6 +48,11 @@ urlpatterns = [
         views.submit_assignment,
         name="submit",
     ),
+    path(
+        "student/<int:pk>/status/",
+        views.student_submission_status,
+        name="submission_status",
+    ),
 
     # Teacher Review
     path(
@@ -60,4 +65,10 @@ urlpatterns = [
         views.review_submission,
         name="review_submission",
     ),
+    
+    path(
+    "teacher/submissions/",
+    views.teacher_submission_list,
+    name="teacher_submissions",
+),
 ]

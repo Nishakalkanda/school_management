@@ -7,22 +7,57 @@
 
     {% for item in sidebar_menu %}
 
-<a href="{% url item.url %}"
-   class="btn btn-dark w-100 text-start mb-2">
+        {% if item.children %}
 
-    <i class="bi {{ item.icon }}"></i>
+            <button
+                class="btn btn-dark w-100 text-start mb-2"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu{{ forloop.counter }}"
+                aria-expanded="true">
 
-    {{ item.title }}
+                <i class="bi {{ item.icon }}"></i>
+                {{ item.title }}
 
-</a>
+            </button>
 
-{% endfor %}
+            <div class="collapse show"
+                 id="menu{{ forloop.counter }}">
+
+                {% for child in item.children %}
+
+                    <a href="{% url child.url %}"
+                       class="btn btn-dark w-100 text-start ps-5 mb-1">
+
+                        <i class="bi bi-dot"></i>
+                        {{ child.title }}
+
+                    </a>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <a href="{% url item.url %}"
+               class="btn btn-dark w-100 text-start mb-2">
+
+                <i class="bi {{ item.icon }}"></i>
+                {{ item.title }}
+
+            </a>
+
+        {% endif %}
+
+    {% endfor %}
 
     <hr>
 
     <a href="{% url 'logout' %}"
        class="btn btn-danger w-100">
 
+        <i class="bi bi-box-arrow-right"></i>
         Logout
 
     </a>

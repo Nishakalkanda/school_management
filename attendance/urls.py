@@ -17,5 +17,10 @@ urlpatterns = [
         views.student_attendance_list,
         name="student_list",
     ),
+    path(
+    "reports/daily/export/",
+    views.export_daily_attendance_excel,
+    name="daily_export_excel",
+),
 
 ]

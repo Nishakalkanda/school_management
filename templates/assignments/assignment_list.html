@@ -20,6 +20,117 @@ Assignments
 
 </div>
 
+<form method="get" class="card card-body mb-3">
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <label class="form-label">
+                Class
+            </label>
+
+            <select name="class" class="form-select">
+
+                <option value="">
+                    All Classes
+                </option>
+
+                {% for cls in classes %}
+
+                    <option value="{{ cls.id }}"
+                        {% if request.GET.class == cls.id|stringformat:"s" %}
+                            selected
+                        {% endif %}>
+
+                        {{ cls.name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label class="form-label">
+                Section
+            </label>
+
+            <select name="section" class="form-select">
+
+                <option value="">
+                    All Sections
+                </option>
+
+                {% for sec in sections %}
+
+                    <option value="{{ sec.id }}"
+                        {% if request.GET.section == sec.id|stringformat:"s" %}
+                            selected
+                        {% endif %}>
+
+                        {{ sec.name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label class="form-label">
+                Subject
+            </label>
+
+            <select name="subject" class="form-select">
+
+                <option value="">
+                    All Subjects
+                </option>
+
+                {% for subject in subjects %}
+
+                    <option value="{{ subject.id }}"
+                        {% if request.GET.subject == subject.id|stringformat:"s" %}
+                            selected
+                        {% endif %}>
+
+                        {{ subject.name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="col-md-3 d-flex align-items-end">
+
+            <button type="submit" class="btn btn-primary me-2">
+
+                Filter
+
+            </button>
+
+            <a href="{% url 'assignments:list' %}"
+               class="btn btn-secondary">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </div>
+
+</form>
 <table class="table table-bordered table-hover">
 
     <thead class="table-dark">

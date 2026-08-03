@@ -1,72 +1,305 @@
 {% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}
+Daily Attendance Report
+{% endblock %}
+
 {% block dashboard_content %}
 
-<h2>Daily Attendance Report</h2>
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-<form method="get">
+    <h2>Daily Attendance Report</h2>
 
-    <div class="row">
+    {% if report %}
 
-        {% for field in form %}
+    <a
+    href="{% url 'attendance:daily_export_excel' %}?date={{ form.cleaned_data.date|date:'Y-m-d' }}&school_class={{ form.cleaned_data.school_class.id }}&section={{ form.cleaned_data.section.id }}"
+    class="btn btn-success">
 
-        <div class="col-md-3 mb-3">
+    <i class="bi bi-file-earmark-excel"></i>
 
-            {{ field.label_tag }}
+    Export Excel
 
-            {{ field }}
+</a>
 
-        </div>
+    {% endif %}
 
-        {% endfor %}
+</div>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="get">
+
+            <div class="row">
+
+                {% for field in form %}
+
+                <div class="col-md-3 mb-3">
+
+                    <label class="form-label fw-bold">
+
+                        {{ field.label }}
+
+                    </label>
+
+                    {{ field }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button
+                class="btn btn-primary">
+
+                <i class="bi bi-search"></i>
+
+                Generate Report
+
+            </button>
+
+        </form>
 
     </div>
 
-    <button class="btn btn-primary">
-
-        Search
-
-    </button>
-
-</form>
+</div>
 
 {% if report %}
 
-<table class="table table-bordered mt-4">
+<div class="row mb-4">
 
-    <thead>
+    <div class="col-md-2">
 
-        <tr>
+        <div class="card border-success text-center shadow-sm">
 
-            <th>Roll No</th>
-            <th>Student</th>
-            <th>Status</th>
-            <th>Teacher</th>
+            <div class="card-body">
 
-        </tr>
+                <h3 class="text-success">
 
-    </thead>
+                    {{ summary.present }}
 
-    <tbody>
+                </h3>
 
-        {% for attendance in report %}
+                <p class="mb-0">
 
-        <tr>
+                    Present
 
-            <td>{{ attendance.student.roll_number }}</td>
+                </p>
 
-            <td>{{ attendance.student.user.get_full_name }}</td>
+            </div>
 
-            <td>{{ attendance.status }}</td>
+        </div>
 
-            <td>{{ attendance.teacher.user.get_full_name }}</td>
+    </div>
 
-        </tr>
+    <div class="col-md-2">
 
-        {% endfor %}
+        <div class="card border-danger text-center shadow-sm">
 
-    </tbody>
+            <div class="card-body">
 
-</table>
+                <h3 class="text-danger">
+
+                    {{ summary.absent }}
+
+                </h3>
+
+                <p class="mb-0">
+
+                    Absent
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-2">
+
+        <div class="card border-warning text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h3 class="text-warning">
+
+                    {{ summary.leave }}
+
+                </h3>
+
+                <p class="mb-0">
+
+                    Leave
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-2">
+
+        <div class="card border-primary text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h3 class="text-primary">
+
+                    {{ summary.late }}
+
+                </h3>
+
+                <p class="mb-0">
+
+                    Late
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-2">
+
+        <div class="card border-dark text-center shadow-sm">
+
+            <div class="card-body">
+
+                <h3>
+
+                    {{ summary.total }}
+
+                </h3>
+
+                <p class="mb-0">
+
+                    Total
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body p-0">
+
+        <table class="table table-bordered table-hover mb-0">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Roll No</th>
+
+                    <th>Student</th>
+
+                    <th>Status</th>
+
+                    <th>Teacher</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for attendance in report %}
+
+                <tr>
+
+                    <td>
+
+                        {{ attendance.student.roll_number }}
+
+                    </td>
+
+                    <td>
+
+                        {{ attendance.student.user.get_full_name }}
+
+                    </td>
+
+                    <td>
+
+                        {% if attendance.status == "Present" %}
+
+                            <span class="badge bg-success">
+
+                                Present
+
+                            </span>
+
+                        {% elif attendance.status == "Absent" %}
+
+                            <span class="badge bg-danger">
+
+                                Absent
+
+                            </span>
+
+                        {% elif attendance.status == "Leave" %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Leave
+
+                            </span>
+
+                        {% elif attendance.status == "Late" %}
+
+                            <span class="badge bg-primary">
+
+                                Late
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ attendance.teacher.user.get_full_name }}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center">
+
+                        No attendance records found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
 
 {% endif %}
 

@@ -1,0 +1,120 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}
+Review Submission
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="card shadow">
+
+    <div class="card-header">
+
+        <h3>Review Assignment Submission</h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <h5>Assignment Details</h5>
+
+        <table class="table table-bordered">
+
+            <tr>
+                <th>Assignment</th>
+                <td>{{ submission.assignment.title }}</td>
+            </tr>
+
+            <tr>
+                <th>Student</th>
+                <td>{{ submission.student.user.get_full_name }}</td>
+            </tr>
+
+            <tr>
+                <th>Roll Number</th>
+                <td>{{ submission.student.roll_number }}</td>
+            </tr>
+
+            <tr>
+                <th>Submitted On</th>
+                <td>{{ submission.submitted_at }}</td>
+            </tr>
+
+        </table>
+
+        <hr>
+
+        <h5>Student Answer</h5>
+
+        {% if submission.answer_text %}
+
+            <div class="border rounded p-3 bg-light mb-3">
+
+                {{ submission.answer_text|linebreaks }}
+
+            </div>
+
+        {% else %}
+
+            <p class="text-muted">
+
+                No written answer submitted.
+
+            </p>
+
+        {% endif %}
+
+        <h5>Uploaded File</h5>
+
+        {% if submission.solution %}
+
+            <a
+                href="{{ submission.solution.url }}"
+                target="_blank"
+                class="btn btn-outline-primary mb-3">
+
+                Download Solution
+
+            </a>
+
+        {% else %}
+
+            <p class="text-muted">
+
+                No file uploaded.
+
+            </p>
+
+        {% endif %}
+
+        <hr>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button
+                type="submit"
+                class="btn btn-success">
+
+                Save Review
+
+            </button>
+
+            <a
+                href="{% url 'assignments:submission_list' submission.assignment.id %}"
+                class="btn btn-secondary">
+
+                Cancel
+
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

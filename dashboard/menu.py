@@ -8,10 +8,65 @@ ADMIN_MENU = [
 ]
 
 TEACHER_MENU = [
-    {"title": "Dashboard", "icon": "bi-speedometer2", "url": "dashboard:teacher"},
-    {"title": "Attendance", "icon": "bi-calendar-check", "url": "attendance:list"},
-    {"title": "Homework", "icon": "bi-book", "url": "homework:list"},
-    {"title": "Assignments", "icon": "bi-journal-text", "url": "assignments:list"},
+
+    {
+        "title": "Dashboard",
+        "url": "dashboard:teacher",
+        "icon": "bi-speedometer2",
+    },
+
+    {
+    "title": "Attendance",
+    "icon": "bi-calendar-check",
+    "children": [
+
+        {
+            "title": "Mark Attendance",
+            "url": "attendance:mark",
+        },
+
+        {
+            "title": "Attendance Records",
+            "url": "attendance:list",
+        },
+
+        {
+            "title": "Daily Report",
+            "url": "attendance:daily_report",
+        },
+
+        {
+            "title": "Monthly Report",
+            "url": "attendance:monthly_report",
+        },
+
+    ],
+},
+
+    {
+        "title": "Homework",
+        "url": "homework:list",
+        "icon": "bi-book",
+    },
+
+    {
+        "title": "Assignments",
+        "icon": "bi-journal-text",
+        "children": [
+
+            {
+                "title": "Assignment List",
+                "url": "assignments:list",
+            },
+
+            {
+                "title": "Student Submissions",
+                "url": "assignments:teacher_submissions",
+            },
+
+        ],
+    },
+
 ]
 
 STUDENT_MENU = [

@@ -103,15 +103,10 @@ Assignment Details
     <div class="card-footer">
 
         {% if submission %}
-
-            <a
-                href="#"
-                class="btn btn-success">
-
-                View Submission Status
-
-            </a>
-
+        <a href="{% url 'assignments:submission_status' assignment.id %}"
+        class="btn btn-info">
+            Submission Status
+        </a>
         {% else %}
 
             <a

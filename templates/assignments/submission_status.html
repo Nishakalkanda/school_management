@@ -1,0 +1,231 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}
+Submission Status
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="card shadow">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+
+        <h3 class="mb-0">Submission Status</h3>
+
+        {% if submission %}
+
+    {% if submission.status == "Reviewed" %}
+
+        <span class="badge bg-success">
+            {{ submission.status }}
+        </span>
+
+    {% else %}
+
+        <span class="badge bg-warning text-dark">
+            {{ submission.status }}
+        </span>
+
+    {% endif %}
+
+{% endif %}
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- Assignment Details -->
+
+        <div class="mb-4">
+
+            <h4>{{ assignment.title }}</h4>
+
+            <p class="text-muted">
+
+                <strong>Subject :</strong>
+                {{ assignment.subject }}
+
+            </p>
+
+            <p>
+
+                <strong>Description :</strong><br>
+
+                {{ assignment.description }}
+
+            </p>
+
+            <p>
+
+                <strong>Total Marks :</strong>
+
+                {{ assignment.total_marks }}
+
+            </p>
+
+            <p>
+
+                <strong>Due Date :</strong>
+
+                {{ assignment.due_date }}
+
+            </p>
+
+        </div>
+
+        <hr>
+
+        <!-- Student Answer -->
+
+        <div class="mb-4">
+
+            <h5>Your Answer</h5>
+
+            {% if submission.answer_text %}
+
+                <div class="border rounded p-3 bg-light">
+
+                    {{ submission.answer_text|linebreaks }}
+
+                </div>
+
+            {% else %}
+
+                <p class="text-muted">
+
+                    No written answer submitted.
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Uploaded File -->
+
+        <div class="mb-4">
+
+            <h5>Uploaded File</h5>
+
+            {% if submission.solution %}
+
+                <a
+                    href="{{ submission.solution.url }}"
+                    target="_blank"
+                    class="btn btn-outline-primary">
+
+                    Download Submitted File
+
+                </a>
+
+            {% else %}
+
+                <p class="text-muted">
+
+                    No file uploaded.
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Submission Details -->
+
+        <div class="row mb-4">
+
+            <div class="col-md-6">
+
+                <strong>Submitted On</strong><br>
+
+                {{ submission.submitted_at }}
+
+            </div>
+
+            <div class="col-md-6">
+
+                <strong>Status</strong><br>
+
+                {{ submission.status }}
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Teacher Review -->
+
+        <h5>Teacher Review</h5>
+
+        <table class="table table-bordered">
+
+            <tr>
+
+                <th width="200">
+
+                    Marks Awarded
+
+                </th>
+
+                <td>
+
+                    {% if submission.marks_obtained %}
+
+                        {{ submission.marks_obtained }}
+                        /
+                        {{ assignment.total_marks }}
+
+                    {% else %}
+
+                        Not Reviewed
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <tr>
+
+                <th>
+
+                    Teacher Remarks
+
+                </th>
+
+                <td>
+
+                    {% if submission.remarks %}
+
+                        {{ submission.remarks }}
+
+                    {% else %}
+
+                        No remarks yet.
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        <div class="mt-4">
+
+            <a
+                href="{% url 'assignments:student_detail' assignment.id %}"
+                class="btn btn-secondary">
+
+                Back to Assignment
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
