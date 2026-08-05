@@ -1,9 +1,13 @@
+from datetime import date, datetime
+
 from django.db.models import Count, Q
 
-from assignments.models import Assignment
+from assignments.models import Assignment, AssignmentSubmission
+from attendance.models import Attendance
 from homework.models import Homework
 from students.models import Student
 from teachers.models import TeacherAssignment
+from timetable.models import Timetable
 
 
 class DashboardService:
@@ -59,6 +63,50 @@ class DashboardService:
         assignment_count = Assignment.objects.filter(
             teacher=teacher,
         ).count()
+        
+        attendance_today = (
+            Attendance.objects.filter(
+                teacher=teacher,
+                date=date.today(),
+                is_active=True,
+            )
+            .values(
+                "school_class",
+                "section",
+            )
+            .distinct()
+            .count()
+        )
+        
+        pending_reviews = AssignmentSubmission.objects.filter(
+            assignment__teacher=teacher,
+            status=AssignmentSubmission.Status.SUBMITTED,
+            is_active=True,
+        ).count()
+        
+        recent_submissions = AssignmentSubmission.objects.filter(
+            assignment__teacher=teacher,
+            is_active=True,
+        ).select_related(
+            "student__user",
+            "assignment",
+        ).order_by(
+            "-submitted_at",
+        )[:5]
+        
+        current_day = datetime.today().strftime("%A")
+        
+        today_classes = Timetable.objects.filter(
+            teacher=teacher,
+            day=current_day,
+            is_active=True,
+        ).select_related(
+            "school_class",
+            "section",
+            "subject",
+            "time_slot",
+        )
+        print(today_classes)
 
         return {
             "teacher": teacher,
@@ -66,6 +114,10 @@ class DashboardService:
             "student_count": student_count,
             "homework_count": homework_count,
             "assignment_count": assignment_count,
+            "attendance_today": attendance_today,
+            "pending_reviews": pending_reviews,
             "classes": class_data,
             "students": students,
+            "recent_submissions": recent_submissions,
+            "today_classes": today_classes,
         }

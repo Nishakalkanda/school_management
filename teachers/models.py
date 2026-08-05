@@ -76,7 +76,6 @@ class Teacher(TimeStampedModel, ActiveModel):
     
 
 
-
 class TeacherAssignment(models.Model):
 
     teacher = models.ForeignKey(
@@ -95,21 +94,38 @@ class TeacherAssignment(models.Model):
         on_delete=models.CASCADE,
     )
 
+    subject = models.ForeignKey(
+        Subject,
+        on_delete=models.CASCADE,
+    )
+
     is_active = models.BooleanField(
-        default=True
+        default=True,
     )
 
     class Meta:
-        unique_together = (
-            "teacher",
-            "school_class",
-            "section",
-        )
+
+        constraints = [
+
+            models.UniqueConstraint(
+                fields=[
+                    "teacher",
+                    "school_class",
+                    "section",
+                    "subject",
+                ],
+                name="unique_teacher_assignment",
+            )
+
+        ]
 
     def __str__(self):
-        return f"{self.teacher} -> {self.school_class}-{self.section}"    
-    
 
+        return (
+            f"{self.teacher} | "
+            f"{self.subject} | "
+            f"{self.school_class}-{self.section}"
+        )
 
 def save(self, *args, **kwargs):
 

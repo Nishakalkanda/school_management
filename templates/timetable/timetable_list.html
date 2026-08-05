@@ -1,0 +1,174 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}
+Class Timetable
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>Class Timetable</h2>
+
+    <a href="{% url 'timetable:create' %}"
+       class="btn btn-primary">
+
+        <i class="bi bi-plus-circle"></i>
+
+        Create Timetable
+
+    </a>
+
+</div>
+
+<div class="card shadow">
+
+    <div class="card-body p-0">
+
+        <div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <form method="get">
+
+            <div class="row">
+
+                {% for field in form %}
+
+                <div class="col-md-3">
+
+                    <label class="form-label">
+
+                        {{ field.label }}
+
+                    </label>
+
+                    {{ field }}
+
+                </div>
+
+                {% endfor %}
+
+                <div class="col-md-3 d-flex align-items-end">
+
+                    <button
+                        class="btn btn-primary me-2">
+
+                        Search
+
+                    </button>
+
+                    <a
+                        href="{% url 'timetable:list' %}"
+                        class="btn btn-secondary">
+
+                        Reset
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+        <table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Period</th>
+
+            <th>Monday</th>
+
+            <th>Tuesday</th>
+
+            <th>Wednesday</th>
+
+            <th>Thursday</th>
+
+            <th>Friday</th>
+
+            <th>Saturday</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for row in timetable %}
+
+        <tr>
+
+            <td>
+
+                <strong>
+
+                    {{ row.slot.period_name }}
+
+                </strong>
+
+                <br>
+
+                <small>
+
+                    {{ row.slot.start_time }} - {{ row.slot.end_time }}
+
+                </small>
+
+            </td>
+
+            {% for lecture in row.lectures %}
+
+<td>
+
+    {% if lecture %}
+
+        <strong>
+
+            {{ lecture.subject }}
+
+        </strong>
+
+        <br>
+
+        {{ lecture.teacher.user.get_full_name }}
+
+        <br>
+
+        {{ lecture.school_class }} - {{ lecture.section }}
+
+        {% if lecture.room_number %}
+            <br>
+            <small>Room: {{ lecture.room_number }}</small>
+        {% endif %}
+
+    {% else %}
+
+        -
+
+    {% endif %}
+
+</td>
+
+{% endfor %}
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+    </div>
+
+</div>
+
+{% endblock %}

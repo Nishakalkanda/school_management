@@ -1,0 +1,87 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}
+My Timetable
+{% endblock %}
+
+{% block dashboard_content %}
+
+<h2>My Timetable</h2>
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <table class="table table-bordered">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Day</th>
+
+                    <th>Period</th>
+
+                    <th>Time</th>
+
+                    <th>Subject</th>
+
+                    <th>Class</th>
+
+                    <th>Section</th>
+
+                    <th>Room</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in timetable %}
+
+                <tr>
+
+                    <td>{{ item.day }}</td>
+
+                    <td>{{ item.time_slot.period_name }}</td>
+
+                    <td>
+        {{ item.time_slot.start_time }}
+        -
+        {{ item.time_slot.end_time }}
+    </td>
+
+                    <td>{{ item.subject }}</td>
+
+                    <td>{{ item.school_class }}</td>
+
+                    <td>{{ item.section }}</td>
+
+                    <td>{{ item.room_number|default:"-" }}</td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+
+                        No timetable found.
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

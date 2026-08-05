@@ -3,11 +3,11 @@ from django.shortcuts import get_object_or_404, render, redirect
 
 
 
-@login_required
-def dashboard(request):
+# @login_required
+# def dashboard(request):
 
-    if request.user.is_authenticated:
-        return redirect("dashboard:home")
+#     if request.user.is_authenticated:
+#         return redirect("dashboard:home")
 
 @login_required
 def admin_dashboard(request):

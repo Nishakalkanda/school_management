@@ -38,7 +38,7 @@ class TeacherCreateForm(forms.ModelForm):
         ]
 
         widgets = {
-            "subject": forms.Select(attrs={"class": "form-select"}),
+            "subject": forms.Select(attrs={"class": "form-select",}),
             "qualification": forms.TextInput(attrs={"class": "form-control"}),
             "experience": forms.NumberInput(attrs={"class": "form-control"}),
             "joining_date": forms.DateInput(

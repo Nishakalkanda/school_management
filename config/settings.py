@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "homework",
     "assignments",
     "dashboard",
+    "timetable",
 ]
 
 MIDDLEWARE = [
