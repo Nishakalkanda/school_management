@@ -35,6 +35,7 @@ urlpatterns = [
     path("assignments/",include("assignments.urls"),),
     path("dashboard/", include("dashboard.urls")),
     path("timetable/",include("timetable.urls"),),
+    path("notices/",include("notices.urls"),),
 
 
 ]

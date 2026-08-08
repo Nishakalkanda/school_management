@@ -7,6 +7,12 @@ ADMIN_MENU = [
     {"title": "Assignments", "icon": "bi-journal-text", "url": "assignments:list"},
     
     {
+    "title": "Notices",
+    "icon": "bi-megaphone",
+    "url": "notices:list",
+},
+    
+    {
     "title": "Timetable",
     "icon": "bi-calendar3",
     "children": [
@@ -27,6 +33,12 @@ ADMIN_MENU = [
 ]
 
 TEACHER_MENU = [
+    
+    {
+    "title": "Notices",
+    "icon": "bi-megaphone",
+    "url": "notices:list",
+},
 
     {
         "title": "Dashboard",
@@ -102,6 +114,12 @@ STUDENT_MENU = [
     {"title": "My Attendance", "icon": "bi-calendar-check", "url": "attendance:student_list"},
     {"title": "Homework", "icon": "bi-book", "url": "homework:student_list"},
     {"title": "Assignments", "icon": "bi-journal-text", "url": "assignments:student_list"},
+    
+    {
+    "title": "Notices",
+    "icon": "bi-megaphone",
+    "url": "notices:list",
+},
     
    {
     "title": "Timetable",
