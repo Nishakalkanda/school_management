@@ -5,10 +5,11 @@ from django.db.models import Count, Q
 from assignments.models import Assignment, AssignmentSubmission
 from attendance.models import Attendance
 from homework.models import Homework
+from notices.models import Notice
 from students.models import Student
 from teachers.models import TeacherAssignment
 from timetable.models import Timetable
-
+from notices.services import NoticeService
 
 class DashboardService:
 
@@ -19,6 +20,16 @@ class DashboardService:
             teacher=teacher,
             is_active=True,
         )
+        
+        latest_notices = NoticeService.get_latest_notices(
+            teacher.user,
+        )
+        
+        latest_notices = Notice.objects.filter(
+            is_active=True,
+        ).order_by(
+            "-created_at",
+        )[:5]
 
         class_count = teacher_assignments.count()
 
@@ -120,4 +131,5 @@ class DashboardService:
             "students": students,
             "recent_submissions": recent_submissions,
             "today_classes": today_classes,
+            "latest_notices": latest_notices,
         }

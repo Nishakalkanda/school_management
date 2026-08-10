@@ -95,3 +95,39 @@ class NoticeService:
         notice.is_active = False
 
         notice.save()
+        
+        
+
+
+    @staticmethod
+    def get_latest_notices(user, limit=5):
+
+        today = timezone.now().date()
+
+        notices = Notice.objects.filter(
+            is_active=True,
+            start_date__lte=today,
+            end_date__gte=today,
+        )
+
+        if user.role == "TEACHER":
+
+            notices = notices.filter(
+                notice_for__in=[
+                    Notice.NoticeFor.ALL,
+                    Notice.NoticeFor.TEACHER,
+                ]
+            )
+
+        elif user.role == "STUDENT":
+
+            notices = notices.filter(
+                notice_for__in=[
+                    Notice.NoticeFor.ALL,
+                    Notice.NoticeFor.STUDENT,
+                ]
+            )
+
+        return notices.order_by(
+            "-created_at",
+        )[:limit]   
